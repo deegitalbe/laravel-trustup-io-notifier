@@ -44,6 +44,8 @@ class HandleNewEventWebhook implements ShouldQueue
     public function getLog(): ?array
     {
         $response = Http::acceptJson()
+            ->connectTimeout(3)
+            ->timeout(10)
             ->withoutVerifying()
             ->withHeaders([
                 'X-App-Name' => config('trustup-io-notifier.app'),
@@ -62,6 +64,8 @@ class HandleNewEventWebhook implements ShouldQueue
     public function getLogEvent(): ?array
     {
         $response = Http::acceptJson()
+            ->connectTimeout(3)
+            ->timeout(10)
             ->withoutVerifying()
             ->withHeaders([
                 'X-App-Name' => config('trustup-io-notifier.app'),

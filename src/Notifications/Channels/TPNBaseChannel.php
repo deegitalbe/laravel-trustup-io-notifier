@@ -52,6 +52,8 @@ abstract class TPNBaseChannel
         }
 
         $response = Http::acceptJson()
+            ->connectTimeout(3)
+            ->timeout(10)
             ->withoutVerifying()
             ->withHeaders([
                 'X-App-Name' => config('trustup-io-notifier.app'),
